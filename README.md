@@ -1,24 +1,78 @@
-# day04
+#04-day
+# 小黑记事本 - Vue 待办事项应用
 
-## Project setup
-```
-npm install
-```
+一个基于 Vue.js 开发的简单待办事项管理应用，支持任务的增删改查和本地存储功能。
 
-### Compiles and hot-reloads for development
-```
-npm run serve
-```
+## 功能特点
 
-### Compiles and minifies for production
-```
-npm run build
-```
+### ✨ 核心功能
+- ✅ **任务添加** - 支持回车键和点击按钮两种添加方式
+- ✅ **任务删除** - 点击删除按钮移除单个任务
+- ✅ **任务统计** - 实时显示当前任务总数
+- ✅ **一键清空** - 快速清空所有任务
+- 💾 **数据持久化** - 使用 localStorage 自动保存数据
 
-### Lints and fixes files
-```
-npm run lint
-```
+### 🎯 交互体验
+- 输入验证：防止添加空任务
+- 响应式设计：数据变更实时更新界面
+- 本地存储：刷新页面数据不丢失
 
-### Customize configuration
-See [Configuration Reference](https://cli.vuejs.org/config/).
+## 技术栈
+
+- **前端框架**: Vue 2
+- **状态管理**: Vue 原生响应式系统
+- **数据持久化**: localStorage
+- **组件通信**: 父子组件 props & $emit
+- **事件处理**: Vue 事件修饰符 (.enter)
+
+## 项目结构
+├── App.vue # 根组件，状态管理核心
+├── components/
+│ ├── TodoHeader.vue # 头部 - 任务输入组件
+│ ├── TodoMain.vue # 主体 - 任务列表展示
+│ └── TodoFooter.vue # 底部 - 统计和清空功能
+
+
+## 组件设计
+
+### App.vue - 核心容器
+- 管理全局状态 `list`
+- 处理所有数据操作（添加、删除、清空）
+- 实现数据持久化监听
+
+### TodoHeader.vue - 输入组件
+- 双向绑定输入数据
+- 回车键和点击事件触发添加
+- 输入验证和空值处理
+
+### TodoMain.vue - 列表组件  
+- 渲染任务列表
+- 处理单个任务删除
+- 显示任务序号
+
+### TodoFooter.vue - 统计组件
+- 显示任务总数
+- 提供清空所有任务功能
+
+## 核心实现
+
+### 数据流管理
+```javascript
+// 父传子 - 数据传递
+<TodoMain :list="list"></TodoMain>
+
+// 子传父 - 事件通信
+<TodoHeader @add="handleAdd"></TodoHeader>
+
+#学习收获
+#通过这个项目实践了：
+
+Vue 组件化开发思想
+
+父子组件通信模式
+
+本地数据持久化方案
+
+列表渲染和事件处理
+
+表单输入绑定和验证
