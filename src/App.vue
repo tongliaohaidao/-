@@ -3,7 +3,7 @@
   <section id="app">
 <TodoHeader @add="handleAdd"></TodoHeader>
 <TodoMain @del="handleDel" :list="list"></TodoMain>
-<TodoFooter></TodoFooter>
+<TodoFooter @clear="handleClear" :list = "list"></TodoFooter>
   </section>
 </template>
 
@@ -27,10 +27,14 @@ import TodoFooter from './components/TodoFooter.vue';
 // 1.监听事件(监听删除的点击) 携带id
 // 2.子传父，将删除的id传递给父组件App.vue
 // 3.在App.vue中进行删除 filter
+
+// 底部合计：父传子 传list->渲染
+// 清空功能:子传父 通知到父组件 ->父组件进行清空
+// 持久化存储：watch深度监视list的变化->往本地存储->进入页面优先读取
 export default {
   data () {
     return {
-      list:[
+      list: JSON.parse(localStorage.getItem('list'))||[
         {id:1,name:'打篮球'},
         {id:2,name:'看电影'},
         {id:3,name:'学习'},
@@ -48,6 +52,17 @@ export default {
     handleDel(id){
       console.log(id);
       this.list = this.list.filter(item => item.id !== id)
+    },
+    handleClear(){
+      this.list =[]
+    }
+  },
+  watch:{
+    list:{
+      deep:true,
+      handler(newValue){
+        localStorage.setItem('list',JSON.stringify(newValue))
+      }
     }
   },
   components:{
